@@ -1,6 +1,292 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6b2147">
+  <meta name="description" content="Handmade resin art, flower keepsakes and personalized gifts from Dreamy Resin Creations.">
+  <title>Dreamy Resin Creations | Handmade with Love</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#home">
+    <img class="brand-mark" src="/icons/icon.svg" alt="Dreamy Resin Creations logo">
+    <span><b>Dreamy Resin</b><small>CREATIONS ♡</small></span>
+  </a>
+
+  <nav id="mainNav">
+    <a href="#home" data-i18n="home">Home</a>
+    <a href="#shop" data-i18n="shop">Shop</a>
+    <a href="#custom" data-i18n="customize">Customize</a>
+    <a href="#story" data-i18n="about">About</a>
+    <a href="#contact" data-i18n="contact">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <select id="currency" aria-label="Currency">
+      <option value="INR">INR ₹</option>
+      <option value="USD">USD $</option>
+      <option value="GBP">GBP £</option>
+      <option value="EUR">EUR €</option>
+      <option value="AED">AED د.إ</option>
+      <option value="CAD">CAD $</option>
+      <option value="AUD">AUD $</option>
+    </select>
+
+    <select id="language" aria-label="Language">
+      <option value="en">EN</option>
+      <option value="hi">हिंदी</option>
+    </select>
+
+    <button class="icon-btn" id="rewardsOpen" aria-label="My rewards">
+      ♡ <span class="tiny-label">Rewards</span>
+    </button>
+
+    <button class="cart-btn" id="cartOpen">
+      Bag <span id="cartCount">0</span>
+    </button>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero-slider full-banner-slider" id="home" aria-label="Dreamy Resin Creations featured banners">
+  <div class="hero-slides" aria-live="polite">
+    <article class="hero-slide active" data-slide="0" aria-hidden="false">
+      <img class="full-banner-image" src="/assets/hero-banner.jpg" alt="Dreamy Resin Creations floral resin art and customized gifts">
+    </article>
+
+    <article class="hero-slide" data-slide="1" aria-hidden="true">
+      <img class="full-banner-image" src="/assets/slider-banner-2.png" alt="Dreamy Resin Creations handmade floral resin tray and keepsakes">
+    </article>
+  </div>
+
+  <button class="slider-arrow prev" type="button" aria-label="Previous banner">‹</button>
+  <button class="slider-arrow next" type="button" aria-label="Next banner">›</button>
+
+  <div class="slider-dots" role="tablist" aria-label="Choose featured banner">
+    <button class="active" type="button" aria-label="Banner 1" aria-selected="true"></button>
+    <button type="button" aria-label="Banner 2" aria-selected="false"></button>
+  </div>
+</section>
+
+<section class="trust-strip">
+  <span>✿ Handmade with care</span>
+  <span>♡ Personalised creations</span>
+  <span>◇ Secure checkout integration ready</span>
+  <span>✈ Shipping options shown at checkout</span>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">MADE TO MAKE YOU SMILE</p>
+      <h2>Shop the collection</h2>
+    </div>
+
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search creations…" aria-label="Search products">
+
+      <select id="category">
+        <option value="all">All categories</option>
+        <option>Jewellery</option>
+        <option>Home Decor</option>
+        <option>Keepsakes</option>
+        <option>Gifts</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="custom-banner" id="custom">
+  <div>
+    <p class="eyebrow">A LITTLE PIECE OF YOU</p>
+    <h2>Your memory.<br><em>Our craftsmanship.</em></h2>
+    <p>Have a flower, photograph, name or special idea you want to preserve? Tell us what you imagine.</p>
+    <a class="button light" href="#contact">Request a custom creation ↗</a>
+  </div>
+
+  <div class="custom-note">Every piece is unique <span>✿</span></div>
+</section>
+
+<section class="section split-section" id="story">
+  <div>
+    <p class="eyebrow">THE STORY BEHIND THE SHINE</p>
+    <h2>Made slowly.<br><em>Kept forever.</em></h2>
+  </div>
+
+  <p>Dreamy Resin Creations celebrates meaningful moments through handmade resin art. From floral keepsakes to thoughtful gifts, each creation is made with patience, care and a personal touch.</p>
+</section>
+
+<section class="loyalty" id="loyalty">
+  <div>
+    <p class="eyebrow">A LITTLE THANK YOU, EVERY TIME</p>
+    <h2>Dreamy Rewards Club</h2>
+    <p>Shop, collect stamps and enjoy little surprises on your next order.</p>
+    <button class="button primary" id="rewardsOpen2">View my rewards</button>
+  </div>
+
+  <div class="stamp-preview">
+    <b>Your digital stamp card</b>
+    <div class="stamps" id="stampPreview">
+      <i>✿</i><i>✿</i><i>✿</i><i>✿</i><i>✿</i><i>★</i>
+    </div>
+    <small>Collect 6 eligible purchase stamps to unlock a reward. Terms apply.</small>
+  </div>
+</section>
+
+<section class="newsletter" id="contact">
+  <p class="eyebrow">LET'S MAKE SOMETHING MEANINGFUL</p>
+  <h2>Stay in the dreamy loop</h2>
+  <p>For custom requests, collaborations and shipping enquiries, send us a message.</p>
+
+  <form id="contactForm">
+    <input id="contactEmail" type="email" placeholder="Your email address" required>
+    <button class="button primary">Send enquiry</button>
+  </form>
+
+  <small id="formMessage">We’ll only use your email to respond to your enquiry.</small>
+</section>
+
+</main>
+
+<footer>
+  <a class="brand footer-brand" href="#home">
+    <img class="brand-mark" src="/icons/icon.svg" alt="Dreamy Resin Creations logo">
+    <span><b>Dreamy Resin</b><small>CREATIONS ♡</small></span>
+  </a>
+
+  <p>Handmade with love, for memories that last.</p>
+
+  <div>
+    <a href="#shop">Shop</a>
+    <a href="#custom">Custom orders</a>
+    <a href="#contact">Contact</a>
+    <a href="#loyalty">Rewards</a>
+  </div>
+
+  <small>© <span id="year"></span> Dreamy Resin Creations. All rights reserved.</small>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your shopping bag</h3>
+    <button class="close" data-close>×</button>
+  </div>
+
+  <div id="cartItems" class="drawer-body"></div>
+
+  <div class="drawer-foot">
+    <div class="total-line">
+      <span>Estimated total</span>
+      <b id="cartTotal">₹0</b>
+    </div>
+
+    <small>Shipping, taxes and final payment currency are confirmed before payment.</small>
+    <button class="button primary full" id="checkoutBtn">Continue to checkout</button>
+  </div>
+</aside>
+
+<aside class="drawer" id="rewardsDrawer">
+  <div class="drawer-head">
+    <h3>Dreamy Rewards Club</h3>
+    <button class="close" data-close>×</button>
+  </div>
+
+  <div class="drawer-body">
+    <p>Welcome back to a little extra happiness.</p>
+
+    <div class="reward-card">
+      <p class="eyebrow">YOUR STAMP CARD</p>
+      <h2><span id="stampCount">0</span> / 6 stamps</h2>
+
+      <div class="stamps large" id="stampLarge">
+        <i>✿</i><i>✿</i><i>✿</i><i>✿</i><i>✿</i><i>★</i>
+      </div>
+
+      <p id="rewardStatus">Make eligible purchases to collect stamps.</p>
+    </div>
+
+    <h3>Current reward scheme</h3>
+
+    <ul class="reward-rules">
+      <li>1 stamp for each eligible completed order.</li>
+      <li>Collect 6 stamps to unlock a reward coupon.</li>
+      <li>Cancelled or refunded orders do not earn stamps.</li>
+      <li>Final eligibility and reward value are set by the store.</li>
+    </ul>
+
+    <p class="notice">Demo preview: stamps are stored on this device only. Live customer accounts and verified order-based stamps will be connected in the backend phase.</p>
+  </div>
+</aside>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-card">
+    <button class="close modal-close" data-close>×</button>
+
+    <p class="eyebrow">ALMOST YOURS</p>
+    <h2>Delivery details</h2>
+
+    <form id="checkoutForm">
+      <label>Full name
+        <input required name="name" autocomplete="name">
+      </label>
+
+      <label>Email
+        <input required type="email" name="email" autocomplete="email">
+      </label>
+
+      <label>Country
+        <select name="country" id="country" required>
+          <option value="India">India</option>
+          <option>United States</option>
+          <option>United Kingdom</option>
+          <option>United Arab Emirates</option>
+          <option>Canada</option>
+          <option>Australia</option>
+          <option>Other</option>
+        </select>
+      </label>
+
+      <label>Phone number
+        <input name="phone" type="tel" placeholder="Include country code" required>
+      </label>
+
+      <label>Address
+        <textarea name="address" rows="3" required></textarea>
+      </label>
+
+      <p class="notice">This is a front-end preview. No payment is collected and no order is submitted yet.</p>
+
+      <button class="button primary full">Place demo order</button>
+    </form>
+  </div>
+</div>
+
+<!-- WhatsApp Order Button -->
 <a href="https://wa.me/919689326185?text=Hello%20DreamyResinCreation!%20I%20want%20to%20place%20an%20order."
    target="_blank"
    rel="noopener noreferrer"
+   aria-label="Order on WhatsApp"
    style="position:fixed;bottom:22px;right:20px;z-index:9999;background:#168b50;color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 15px rgba(0,0,0,0.2);">
    💬 Order on WhatsApp
 </a>
+
+<script src="/app.js" defer></script>
+
+</body>
+</html>
