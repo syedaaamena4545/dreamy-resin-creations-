@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Dreamy Resin Creations",
+  "short_name": "Dreamy Resin",
+  "description": "Turning Your Precious Memories Into Timeless Art",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8fb",
+  "theme_color": "#f7dce8",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
