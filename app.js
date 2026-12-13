@@ -1,30 +1,5 @@
 const products=[
-{id:1,name:'Floral Heart Keepsake',category:'Keepsakes',price:899,desc:'A delicate heart filled with preserved floral beauty.',symbol:'♡',tag:'BESTSELLER'},
-{id:2,name:'Pressed Flower Pendant',category:'Jewellery',price:699,desc:'Wear a little piece of nature, handcrafted in resin.',symbol:'✿',tag:'HANDMADE'},
-{id:3,name:'Bloom Resin Coaster Set',category:'Home Decor',price:499,desc:'A graceful floral touch for your favourite spaces.',symbol:'❀',tag:'POPULAR'},
-{id:4,name:'Memory Photo Frame',category:'Keepsakes',price:1299,desc:'Turn a favourite photograph into a lasting keepsake.',symbol:'▧',tag:'PERSONALISED'},
-{id:5,name:'Botanical Trinket Tray',category:'Home Decor',price:1099,desc:'A one-of-a-kind tray with delicate botanical details.',symbol:'❋',tag:'NEW'},
-{id:6,name:'Personalised Name Keychain',category:'Gifts',price:349,desc:'A thoughtful little gift made specially for you.',symbol:'✧',tag:'CUSTOM'},
-{id:7,name:'Floral Bookmark',category:'Gifts',price:299,desc:'A lovely companion for every book lover.',symbol:'❦',tag:'GIFT IDEA'},
-{id:8,name:'Resin Jewellery Set',category:'Jewellery',price:1499,desc:'A coordinated handmade set for special moments.',symbol:'◇',tag:'LIMITED'}
-];
-
-const WHATSAPP_NUMBER='919689326185';
-
-const rates={INR:1,USD:0.012,GBP:0.0095,EUR:0.011,AED:0.044,CAD:0.016,AUD:0.018};
-const symbols={INR:'₹',USD:'$',GBP:'£',EUR:'€',AED:'د.إ',CAD:'C$',AUD:'A$'};
-
-const $=id=>document.getElementById(id);
-
-let currency=localStorage.getItem('dreamy_currency')||'INR';
-let cart=JSON.parse(localStorage.getItem('dreamy_cart')||'[]');
-let stamps=Number(localStorage.getItem('dreamy_stamps')||0);
-
-function money(n){
-return symbols[currency]+(n*rates[currency]).toLocaleString(undefined,{
-minimumFractionDigits:currency==='INR'?0:2,
-maximumFractionDigits:2
-});
+{id:1,name:'Floral Heart Keepsake',category:'Keepsakes',price:899,desc:'A delicate heart filled with preserved floral beauty.',symbol:'
 }
 
 function save(){
@@ -33,12 +8,7 @@ localStorage.setItem('dreamy_currency',currency);
 }
 
 // WHATSAPP ORDER SYSTEM
-function sendWhatsAppOrder(items){
-if(!items.length){
-alert('Please add a product first.');
-return;
-}
-
+function sendWhatsAppOrder(ite
 let total=0;
 
 let message='Hello Dreamy Resin Creations! ♡\n';
