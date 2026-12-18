@@ -1,5 +1,26 @@
+const $=id=>document.getElementById(id);
+const WHATSAPP_NUMBER='919689326185';
+
+// ===== PRODUCTS: yahan apne products add karo =====
+// category dropdown ke naam jaisi hi likhna:
+// Resin Jewellery | Resin Home Decor | Wall Clocks | Wedding & Nikah Gifts
+// Rose Preservation | Personalised Gifts | Keychains
 const products=[
-{id:1,name:'Floral Heart Keepsake',category:'Keepsakes',price:899,desc:'A delicate heart filled with preserved floral beauty.',symbol:'
+{id:1,name:'Floral Heart Keepsake',category:'Personalised Gifts',price:899,
+ desc:'A delicate heart filled with preserved floral beauty.',
+ image:'https://ik.imagekit.io/YOUR_ID/heart.jpg?tr=w-600,q-80',tag:'Bestseller'},
+// {id:2,name:'...',category:'Keychains',price:299,desc:'...',image:'...',tag:''},
+];
+
+let cart=JSON.parse(localStorage.getItem('dreamy_cart')||'[]');
+let currency=localStorage.getItem('dreamy_currency')||'INR';
+let stamps=Number(localStorage.getItem('dreamy_stamps')||0);
+
+const RATES={INR:1,USD:0.012,GBP:0.0095,EUR:0.011,AED:0.044,CAD:0.017,AUD:0.018};
+const SYMBOLS={INR:'₹',USD:'$',GBP:'£',EUR:'€',AED:'AED ',CAD:'CA$',AUD:'A$'};
+function money(inr){
+const v=inr*(RATES[currency]||1);
+return (SYMBOLS[currency]||'₹')+(currency==='INR'?Math.round(v):v.toFixed(2));
 }
 
 function save(){
@@ -8,7 +29,7 @@ localStorage.setItem('dreamy_currency',currency);
 }
 
 // WHATSAPP ORDER SYSTEM
-function sendWhatsAppOrder(ite
+function sendWhatsAppOrder(items){
 let total=0;
 
 let message='Hello Dreamy Resin Creations! ♡\n';
@@ -57,8 +78,8 @@ let list=products.filter(p=>
 $('productGrid').innerHTML=list.map(p=>`
 <article class="product-card">
 <div class="product-art">
-<span class="tag">${p.tag}</span>
-<span class="art-symbol">${p.symbol}</span>
+${p.tag?`<span class="tag">${p.tag}</span>`:''}
+<img src="${p.image}" alt="${p.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover">
 </div>
 <div class="product-info">
 <h3>${p.name}</h3>
@@ -93,6 +114,7 @@ openDrawer('cartDrawer');
 }
 
 function renderCart(){
+cart=cart.filter(x=>products.some(p=>p.id===x.id));
 let count=cart.reduce((a,x)=>a+x.qty,0);
 $('cartCount').textContent=count;
 
@@ -124,15 +146,7 @@ renderCart();
 };
 });
 
-// Cart checkout now opens WhatsApp
 $('checkoutBtn').textContent='💬 Order on WhatsApp';
-$('checkoutBtn').onclick=()=>{
-if(!cart.length){
-alert('Your bag is empty.');
-return;
-}
-sendWhatsAppOrder(cart);
-};
 }
 
 function updateStamps(){
