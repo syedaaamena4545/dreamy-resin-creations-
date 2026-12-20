@@ -104,6 +104,76 @@ if(!p)return;
 sendWhatsAppOrder([{id:p.id,qty:1}]);
 }
 
+// PRODUCT DETAIL VIEW (Meesho jaisa)
+function closeProduct(){
+const m=document.getElementById('pModal');
+if(m)m.remove();
+document.body.style.overflow='';
+}
+
+function openProduct(id){
+const p=products.find(x=>x.id===id);
+if(!p)return;
+closeProduct();
+const imgs=p.images||[p.image];
+let i=0;
+
+const m=document.createElement('div');
+m.id='pModal';
+m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10000;display:flex;align-items:flex-end;justify-content:center';
+const arrow='position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.85);font-size:24px;cursor:pointer;';
+m.innerHTML=`
+<div style="background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;position:relative">
+<button id="pmClose" aria-label="Close" style="position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:#fff;font-size:24px;cursor:pointer">×</button>
+<div style="position:relative;background:#f5f5f5">
+<img id="pmMain" src="${imgs[0]}" alt="${p.name}" style="width:100%;max-height:60vh;object-fit:contain;display:block">
+${imgs.length>1?`<button id="pmPrev" aria-label="Previous photo" style="${arrow}left:8px">‹</button><button id="pmNext" aria-label="Next photo" style="${arrow}right:8px">›</button>`:''}
+</div>
+${imgs.length>1?`<div style="display:flex;gap:8px;padding:10px 14px">${imgs.map((u,n)=>`<img data-pm="${n}" src="${u}" alt="Photo ${n+1}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;border:2px solid #ddd;cursor:pointer">`).join('')}</div>`:''}
+<div style="padding:6px 16px 18px">
+<h3 style="margin:6px 0">${p.name}</h3>
+<div style="font-size:22px;font-weight:700;margin-bottom:8px">${money(p.price)}</div>
+<p style="line-height:1.5">${p.desc}</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+${p.customizable
+?`<button class="button primary" id="pmCustom" style="flex:1">💬 Customize on WhatsApp</button>`
+:`<button class="button" id="pmAdd" style="flex:1">＋ Add to bag</button><button class="button primary" id="pmPay" style="flex:1">Pay now</button>`}
+</div>
+</div>
+</div>`;
+document.body.appendChild(m);
+document.body.style.overflow='hidden';
+
+const main=m.querySelector('#pmMain');
+function show(n){
+i=(n+imgs.length)%imgs.length;
+main.src=imgs[i];
+m.querySelectorAll('[data-pm]').forEach(t=>{
+t.style.borderColor=Number(t.dataset.pm)===i?'#6b2147':'#ddd';
+});
+}
+show(0);
+
+m.querySelectorAll('[data-pm]').forEach(t=>{t.onclick=()=>show(Number(t.dataset.pm));});
+m.querySelector('#pmPrev')?.addEventListener('click',()=>show(i-1));
+m.querySelector('#pmNext')?.addEventListener('click',()=>show(i+1));
+
+let sx=0;
+main.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;},{passive:true});
+main.addEventListener('touchend',e=>{
+const dx=e.changedTouches[0].clientX-sx;
+if(Math.abs(dx)>40&&imgs.length>1)show(i+(dx<0?1:-1));
+},{passive:true});
+
+m.querySelector('#pmClose').onclick=closeProduct;
+m.addEventListener('click',e=>{if(e.target===m)closeProduct();});
+m.querySelector('#pmAdd')?.addEventListener('click',()=>{closeProduct();add(p.id);});
+m.querySelector('#pmPay')?.addEventListener('click',()=>{startPayment([{id:p.id,qty:1}]);});
+m.querySelector('#pmCustom')?.addEventListener('click',()=>orderCustomProduct(p.id));
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProduct();});
+
 function renderProducts(){
 let q=$('search').value.toLowerCase();
 let cat=$('category').value;
@@ -117,10 +187,10 @@ $('productGrid').innerHTML=list.map(p=>`
 <article class="product-card">
 <div class="product-art" style="position:relative">
 ${p.tag?`<span class="tag">${p.tag}</span>`:''}
-${(()=>{const imgs=p.images||[p.image];return `<img id="main-${p.id}" src="${imgs[0]}" alt="${p.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`+(imgs.length>1?`<div style="position:absolute;left:8px;bottom:8px;display:flex;gap:6px">${imgs.map((u,i)=>`<img data-thumb="${p.id}" data-i="${i}" src="${u}" alt="Photo ${i+1}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;border:2px solid #fff;cursor:pointer">`).join('')}</div>`:'');})()}
+${(()=>{const imgs=p.images||[p.image];return `<img id="main-${p.id}" data-open="${p.id}" src="${imgs[0]}" alt="${p.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;cursor:pointer">`+(imgs.length>1?`<div style="position:absolute;left:8px;bottom:8px;display:flex;gap:6px">${imgs.map((u,i)=>`<img data-thumb="${p.id}" data-i="${i}" src="${u}" alt="Photo ${i+1}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;border:2px solid #fff;cursor:pointer">`).join('')}</div>`:'');})()}
 </div>
 <div class="product-info">
-<h3>${p.name}</h3>
+<h3 data-open="${p.id}" style="cursor:pointer">${p.name}</h3>
 <p>${p.desc}</p>
 <div class="product-bottom">
 <span class="price">${money(p.price)}</span>
@@ -135,6 +205,10 @@ ${p.customizable
 
 document.querySelectorAll('[data-add]').forEach(b=>{
 b.onclick=()=>add(Number(b.dataset.add));
+});
+
+document.querySelectorAll('[data-open]').forEach(el=>{
+el.onclick=()=>openProduct(Number(el.dataset.open));
 });
 
 document.querySelectorAll('[data-thumb]').forEach(t=>{
