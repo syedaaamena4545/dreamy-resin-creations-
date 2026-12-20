@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id);
+ const $=id=>document.getElementById(id);
 const WHATSAPP_NUMBER='919689326185';
 
 // ===== PRODUCTS: yahan apne products add karo =====
@@ -6,10 +6,18 @@ const WHATSAPP_NUMBER='919689326185';
 // Resin Jewellery | Resin Home Decor | Wall Clocks | Wedding & Nikah Gifts
 // Rose Preservation | Personalised Gifts | Keychains
 const products=[
-{id:1,name:'Floral Heart Keepsake',category:'Personalised Gifts',price:899,
- desc:'A delicate heart filled with preserved floral beauty.',
- image:'https://ik.imagekit.io/YOUR_ID/heart.jpg?tr=w-600,q-80',tag:'Bestseller'},
-// {id:2,name:'...',category:'Keychains',price:299,desc:'...',image:'...',tag:''},
+{id:1,
+ name:'Green & White Resin Wall Clock',
+ category:'Wall Clocks',
+ price:1799,
+ desc:'Beautiful handmade Green & White Resin Wall Clock 💚 Size: 12 inches. Elegant silver embellishments, Roman numeral design. Perfect for home decor & gifting. Shipping charges extra.',
+ images:[
+  'https://ik.imagekit.io/hcidzzuvm/IMG_20261211_161104.png?tr=w-600,q-80',
+  'https://ik.imagekit.io/hcidzzuvm/IMG_20261211_161008.jpg?tr=w-600,q-80'
+ ],
+ tag:'Handmade',
+ customizable:false},
+// naya product: upar wali entry copy karke id badlo (2,3,...), aur ek image ho toh images mein ek hi URL rakho
 ];
 
 let cart=JSON.parse(localStorage.getItem('dreamy_cart')||'[]');
@@ -58,6 +66,36 @@ const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message);
 window.open(url,'_blank','noopener,noreferrer');
 }
 
+// PAYMENT (gateway approve hone ke baad yahan code jodna hai)
+const PAYMENT_ENABLED=false;
+
+function startPayment(items){
+// Abhi gateway nahi hai, isliye WhatsApp par jaata hai.
+// Razorpay ready hone par yahan payment ka code aayega.
+sendWhatsAppOrder(items);
+}
+
+// CUSTOM PRODUCT ORDER (WhatsApp)
+function orderCustomProduct(id){
+const p=products.find(x=>x.id===id);
+if(!p)return;
+let m='Hello Dreamy Resin Creations! ♡\n';
+m+='I would like to customize this product:\n\n';
+m+=`Product: ${p.name}\n`;
+m+=`Price: ${money(p.price)}\n\n`;
+m+='My customization details (name / photo / colours / flowers / other):\n';
+window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(m),'_blank','noopener,noreferrer');
+}
+
+// CHECKOUT: ready-made ek saath, custom alag
+function checkoutCart(){
+if(!cart.length)return alert('Your bag is empty.');
+const ready=cart.filter(x=>!products.find(p=>p.id===x.id).customizable);
+const custom=cart.filter(x=>products.find(p=>p.id===x.id).customizable);
+if(ready.length)startPayment(ready);
+custom.forEach(x=>orderCustomProduct(x.id));
+}
+
 // SINGLE PRODUCT ORDER
 function orderSingleProduct(id){
 const p=products.find(x=>x.id===id);
@@ -77,17 +115,19 @@ let list=products.filter(p=>
 
 $('productGrid').innerHTML=list.map(p=>`
 <article class="product-card">
-<div class="product-art">
+<div class="product-art" style="position:relative">
 ${p.tag?`<span class="tag">${p.tag}</span>`:''}
-<img src="${p.image}" alt="${p.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+${(()=>{const imgs=p.images||[p.image];return `<img id="main-${p.id}" src="${imgs[0]}" alt="${p.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`+(imgs.length>1?`<div style="position:absolute;left:8px;bottom:8px;display:flex;gap:6px">${imgs.map((u,i)=>`<img data-thumb="${p.id}" data-i="${i}" src="${u}" alt="Photo ${i+1}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;border:2px solid #fff;cursor:pointer">`).join('')}</div>`:'');})()}
 </div>
 <div class="product-info">
 <h3>${p.name}</h3>
 <p>${p.desc}</p>
 <div class="product-bottom">
 <span class="price">${money(p.price)}</span>
-<button class="add-btn" data-add="${p.id}">＋ Add to bag</button>
-<button class="add-btn" data-wa-order="${p.id}">💬 Order on WhatsApp</button>
+${p.customizable
+?`<button class="add-btn" data-custom="${p.id}">💬 Customize on WhatsApp</button>`
+:`<button class="add-btn" data-add="${p.id}">＋ Add to bag</button>
+<button class="add-btn" data-pay="${p.id}">Pay now</button>`}
 </div>
 </div>
 </article>
@@ -97,8 +137,20 @@ document.querySelectorAll('[data-add]').forEach(b=>{
 b.onclick=()=>add(Number(b.dataset.add));
 });
 
-document.querySelectorAll('[data-wa-order]').forEach(b=>{
-b.onclick=()=>orderSingleProduct(Number(b.dataset.waOrder));
+document.querySelectorAll('[data-thumb]').forEach(t=>{
+t.onclick=()=>{
+const p=products.find(x=>x.id===Number(t.dataset.thumb));
+const imgs=p.images||[p.image];
+$('main-'+p.id).src=imgs[Number(t.dataset.i)];
+};
+});
+
+document.querySelectorAll('[data-pay]').forEach(b=>{
+b.onclick=()=>startPayment([{id:Number(b.dataset.pay),qty:1}]);
+});
+
+document.querySelectorAll('[data-custom]').forEach(b=>{
+b.onclick=()=>orderCustomProduct(Number(b.dataset.custom));
 });
 }
 
@@ -146,7 +198,7 @@ renderCart();
 };
 });
 
-$('checkoutBtn').textContent='💬 Order on WhatsApp';
+$('checkoutBtn').textContent=PAYMENT_ENABLED?'Pay now':'💬 Order on WhatsApp';
 }
 
 function updateStamps(){
@@ -201,10 +253,7 @@ document.querySelectorAll('[data-close]').forEach(b=>{
 b.onclick=closeAll;
 });
 
-$('checkoutBtn').onclick=()=>{
-if(!cart.length)return alert('Your bag is empty.');
-sendWhatsAppOrder(cart);
-};
+$('checkoutBtn').onclick=checkoutCart;
 
 $('checkoutForm').onsubmit=e=>{
 e.preventDefault();
